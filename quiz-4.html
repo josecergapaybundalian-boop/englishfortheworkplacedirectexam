@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Exam Quiz - English for the Workplace</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT BUSINESS CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>ENGLISH FOR THE WORKPLACE</h2>
+    <p>Chumphon Vocational College — General Education Department<br>English for the Workplace (20000-1204) — Basic Level</p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Exam</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">English for the Workplace (20000-1204)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>ENGLISH FOR THE WORKPLACE</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>General Education Department</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 60:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="English for the Workplace" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="20000-1204" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="682191001-682191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 2/1-2/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Monday to Friday (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" placeholder="Enter Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Examination</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT BUSINESS ENGLISH ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">EW</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">General Education Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">ENGLISH FOR<br>THE WORKPLACE</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">FINAL ASSESSMENT RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 2/1-2/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>Quiz Professional Level</strong> for
+            <strong>English for the Workplace (20000-1204)</strong>, assessing knowledge of workplace communication, professional etiquette, teamwork, workplace instructions, meetings, telephone and email communication, customer service, safety, and career readiness.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">EXAMINATION SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED SCORE</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 2.5%</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> English for the Workplace<br>
+                <strong>Course Code:</strong> 20000-1204<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · English for the Workplace</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">WORKPLACE COMMUNICATION · PROFESSIONAL ETIQUETTE · CAREER READINESS</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the test again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Education Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=3600;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {
+        "type": "section",
+        "title": "Topic 1: Introduction to the Workplace",
+        "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["A workplace is a place where people do their jobs and work together."]
+    },
+    {"q":"A department is preparing for an external audit. You discover that a required approval is missing from a completed transaction. What is the most appropriate action?","o":["Recreate an approval record so the file appears complete","Exclude the transaction from the audit sample","Report the gap through the appropriate channel and preserve an accurate record of what occurred","Ask a colleague to approve it retrospectively without explanation"],"c":2},
+    {"q":"Your manager asks you to report that a project is on track, but the current evidence shows a critical milestone is likely to be missed. What should you do?","o":["Provide an evidence-based status, explain the risk, and recommend corrective actions","Report that the project is on track to avoid concern","Delay the report until the milestone is missed","Remove the milestone from the tracking document"],"c":0},
+    {"q":"Two policies appear to give conflicting instructions about handling a client request. Which approach best protects compliance and service quality?","o":["Follow the policy that is easiest to apply","Ask a colleague to choose informally","Apply both policies even if the outcomes conflict","Consult the policy owner or authorized manager and document the clarified procedure"],"c":3},
+    {"q":"A team consistently meets its output target but customer complaints are increasing. What is the most useful conclusion?","o":["The target proves the process is fully effective","The performance measures may be incomplete and should be reviewed alongside service-quality data","Complaints should be excluded from the performance report","The team should focus only on increasing output"],"c":1},
+    {"q":"A senior colleague asks you to bypass a documented control because the request is urgent. What is the most professional response?","o":["Bypass it and update the record later","Refuse to discuss the request","Explain the control requirement and seek an authorized expedited process if one exists","Ask the client to accept responsibility for the risk"],"c":2},
+    {"q":"You inherit a process with no clear owner, and several teams assume another team maintains it. What should you do?","o":["Clarify accountability with the relevant leads and document the agreed owner and responsibilities","Take permanent ownership without telling anyone","Stop using the process immediately","Leave the process unchanged because it has worked so far"],"c":0},
+    {
+        "type": "section",
+        "title": "Topic 2: Greetings and Introductions",
+        "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Polite greetings help people feel welcome and begin a good conversation."]
+    },
+    {"q":"You must advise executives that a preferred proposal has a significant compliance risk. Which communication approach is most effective?","o":["Emphasize the proposal's strengths and omit the risk","State the risk clearly, support it with evidence, explain its implications, and present feasible alternatives","Send the full technical record without a summary","Wait until the executives identify the risk themselves"],"c":1},
+    {"q":"A stakeholder rejects your recommendation but provides no reason. What is the most constructive next step?","o":["Repeat the recommendation more forcefully","Escalate immediately and describe the stakeholder as uncooperative","Proceed with your recommendation without approval","Ask which concerns or decision criteria are driving the objection and respond to those points"],"c":3},
+    {"q":"You are chairing a meeting where participants have different levels of seniority. How can you improve the quality of input?","o":["Invite views using clear questions and make space for less vocal participants before closing discussion","Ask only the most senior person to speak first and last","Treat silence as agreement","Allow participants to interrupt freely to show engagement"],"c":0},
+    {"q":"A client interprets your factual update as a promise that a deadline is guaranteed. What should you do?","o":["Avoid correcting the misunderstanding because the client is satisfied","Blame the client for reading it incorrectly","Clarify what is confirmed, explain any dependencies, and state when the next update will be provided","Repeat the original wording without further explanation"],"c":2},
+    {"q":"Which approach is best when writing a sensitive performance message to a colleague?","o":["Copy the entire team to ensure transparency","Use specific, work-related examples, describe the impact, and invite a constructive discussion in an appropriate private setting","Describe the colleague's personality instead of the behavior","Use vague criticism so the message feels less direct"],"c":1},
+    {"q":"A discussion produces agreement on the goal but not on the method. What should your follow-up communication do?","o":["Record full agreement on every detail","Avoid mentioning the unresolved method","Assign the method yourself without authority","Separate the agreed outcome from the open decision, and identify the owner and deadline for resolving it"],"c":3},
+    {
+        "type": "section",
+        "title": "Topic 3: Workplace Vocabulary and Instructions",
+        "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Work instructions explain what to do and how to complete a task."]
+    },
+    {"q":"A report uses data from two systems that define “completed order” differently. What must happen before comparing their performance figures?","o":["Align or clearly explain the definitions and verify that the measures are comparable","Add the figures together and compare the totals","Use whichever system reports a higher completion rate","Remove the definitions to simplify the report"],"c":0},
+    {"q":"A key performance indicator improves after the team changes how it records cases. What is the most defensible reporting practice?","o":["Describe the improvement as proof of better performance","Compare the numbers without mentioning the change","Disclose the measurement change and assess whether the trend remains comparable","Replace the old data with the new figures"],"c":2},
+    {"q":"A report distinguishes “actual,” “forecast,” and “target” values. Which interpretation is correct?","o":["All three represent results already achieved","Actual is observed performance, forecast is an estimate, and target is the intended level","Forecast and target always have the same value","Target is the most recent observed result"],"c":1},
+    {"q":"You receive instructions that specify the required output but omit the acceptance criteria. What should you clarify?","o":["Only the preferred file color","Whether you can skip the task","Who else is available to do it","How completion will be judged, including required quality, format, scope, and deadline"],"c":3},
+    {"q":"A table shows that revenue rose while profit declined. What is the best analytical response?","o":["Investigate relevant cost, margin, mix, and timing factors before drawing a conclusion","Conclude that the business is performing better because revenue rose","Assume the profit data is incorrect","Report only the revenue figure"],"c":0},
+    {"q":"A report contains a conclusion based on a small, potentially unrepresentative sample. What should the author do?","o":["Present the conclusion as universally applicable","Remove all sample details","State the limitation and avoid generalizing beyond what the evidence supports","Increase the certainty of the language to make the report decisive"],"c":2},
+    {
+        "type": "section",
+        "title": "Topic 4: Professional Email Writing",
+        "image": "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["A work email should have a clear message and polite language."]
+    },
+    {"q":"You need approval for a contract change that could affect cost and delivery. Which email is most likely to support a sound decision?","o":["Send “Please approve” with the contract attached","Summarize the change, rationale, cost and schedule impact, key risks, decision deadline, and requested action","Send the full email history without explanation","Ask for approval before describing the proposed change"],"c":1},
+    {"q":"You find an error in a report already distributed to several managers. What is the most appropriate response?","o":["Correct your local copy and assume the issue is resolved","Wait until someone asks about the error","Delete the original message from your sent folder","Notify affected recipients promptly, identify the error, provide the corrected version, and explain any impact"],"c":3},
+    {"q":"Which practice best supports clear and accountable business correspondence?","o":["Use a descriptive subject, state the purpose early, specify actions and owners, and include relevant deadlines","Put multiple unrelated requests in one long paragraph","Use ambiguous deadlines such as “soon” for critical tasks","Rely on recipients to infer what is required"],"c":0},
+    {"q":"You are preparing meeting minutes for a formal decision. What should be recorded?","o":["Every informal comment word for word","Only the chairperson's preferred view","The decision, rationale where appropriate, action owners, due dates, and unresolved items","A summary that omits dissenting concerns and follow-up actions"],"c":2},
+    {"q":"A recipient asks you to send confidential data through an unapproved channel because it is convenient. What should you do?","o":["Send it if the recipient is senior","Use the approved secure channel and explain any necessary steps or delay","Paste the data into a public collaboration space","Ask another colleague to send it instead"],"c":1},
+    {"q":"A client requests a written commitment that depends on a decision not yet authorized. What should your response include?","o":["A firm promise to maintain confidence","No response until the decision is complete","An informal assurance that can later be reinterpreted","A clear distinction between confirmed facts and pending approval, with a realistic update point"],"c":3},
+    {
+        "type": "section",
+        "title": "Topic 5: Telephone and Customer Communication",
+        "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Good telephone communication uses a clear voice, listening, and polite words."]
+    },
+    {"q":"A major client requests an exception that may be unfair to other clients and outside your authority. What is the best response?","o":["Acknowledge the need, explain the applicable standard, and seek an authorized review of permissible options","Approve it because the client is important","Reject it without considering the circumstances","Offer the exception privately and omit it from records"],"c":0},
+    {"q":"A customer reports a serious service failure, but the available record does not explain what happened. What should you do first?","o":["Tell the customer the record proves no failure occurred","Offer a remedy before understanding the issue","Acknowledge the concern, gather relevant facts, and explain the investigation and follow-up process","Transfer the case repeatedly until another team accepts it"],"c":2},
+    {"q":"Which metric combination gives a more balanced view of customer-service performance?","o":["Number of emails sent alone","Speed of case closure alongside resolution quality, repeat contacts, and customer feedback","Number of staff meetings alone","Total cases closed without considering complexity or outcomes"],"c":1},
+    {"q":"A stakeholder is dissatisfied because an agreed update was not delivered. What is the best way to restore confidence?","o":["Explain why the stakeholder should have reminded you","Avoid making any future commitments","Send an apology without stating the next step","Acknowledge the missed commitment, provide the current facts, agree on a realistic next update, and follow through"],"c":3},
+    {"q":"You suspect a customer request may involve a conflict of interest. What should guide your next action?","o":["Follow the disclosure and escalation process, and avoid making an unsupported commitment","Continue as usual if the request seems profitable","Ask the customer to decide whether a conflict exists","Keep the concern informal so it does not delay service"],"c":0},
+    {"q":"A customer asks for another person's account details to help resolve a shared issue. What should you do?","o":["Share the details if the customer knows the person's name","Provide only the most recent transaction","Verify authority and disclose only what the person is permitted to receive","Send the full record to both parties to avoid confusion"],"c":2},
+    {
+        "type": "section",
+        "title": "Topic 6: Meetings and Teamwork",
+        "image": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Teamwork means helping each other and sharing information to reach a goal."]
+    },
+    {"q":"A project meeting ends with broad agreement but no clear ownership of key actions. What should the facilitator do before closing?","o":["Assume volunteers will take responsibility later","Confirm each action, owner, due date, and any dependencies, then record them","Assign every action to the project manager","End the meeting and let participants interpret the notes"],"c":1},
+    {"q":"A team member challenges your plan with credible evidence shortly before implementation. What is the strongest leadership response?","o":["Reject the challenge to protect authority","Delay the project without evaluating the evidence","Ask the person to raise concerns after implementation","Evaluate the evidence against the objectives and adjust the plan if the risk warrants it"],"c":3},
+    {"q":"Two departments use different definitions for the same project milestone, causing conflicting status reports. What is the best solution?","o":["Agree on a shared definition, owner, evidence standard, and reporting point","Let each department keep its own definition indefinitely","Average the two status reports","Use the more optimistic status to keep the project moving"],"c":0},
+    {"q":"A meeting repeatedly runs over time because decisions are deferred. Which change is most likely to help?","o":["Add more agenda items to increase coverage","Remove decision owners from the meeting","Identify the decision required, required evidence, decision authority, and time allocation for each agenda item","Schedule longer meetings without changing the process"],"c":2},
+    {"q":"A high-performing employee's behavior is undermining collaboration. What should a manager do?","o":["Ignore the behavior because results are strong","Address specific behavior and its impact privately, set clear expectations, and follow up","Publicly criticize the employee in the next meeting","Transfer all team members who raised concerns"],"c":1},
+    {"q":"A project depends on several teams, but each team optimizes its own target at the expense of the overall deadline. What should the project lead do?","o":["Allow each team to continue independently","Measure only individual team output","Ask teams to resolve all conflicts without coordination","Align teams around shared outcomes, dependencies, and trade-offs, with clear escalation routes"],"c":3},
+    {
+        "type": "section",
+        "title": "Topic 7: Workplace Problems and Solutions",
+        "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["When a problem happens, stay calm, explain the facts, and ask for help when needed."]
+    },
+    {"q":"A proposed efficiency change reduces processing time but increases error rates. How should the decision be evaluated?","o":["Assess total impact against agreed quality, risk, cost, and service criteria rather than speed alone","Adopt it because processing time improved","Reject it without reviewing the scale of either change","Report only the efficiency gain"],"c":0},
+    {"q":"A recurring problem has several plausible causes. Which approach best supports root-cause analysis?","o":["Select the first explanation offered by a senior employee","Implement every possible fix at once","Use evidence to test candidate causes and distinguish contributing factors from symptoms","Focus only on the most recent incident"],"c":2},
+    {"q":"A pilot project meets its target in one location but fails in another. What should you do before expanding it organization-wide?","o":["Expand immediately because one location succeeded","Compare contexts and implementation conditions, investigate variation, and define evidence required for scaling","Conclude the pilot is entirely useless","Exclude the unsuccessful location from the report"],"c":1},
+    {"q":"A risk register lists a serious risk but no owner or response plan. What is the most important next step?","o":["Reduce the risk rating to match available resources","Remove the risk until a response is known","Record the risk as accepted without approval","Assign accountable ownership and agree on a proportionate response, trigger, and review date"],"c":3},
+    {"q":"A process change appears successful, but the evaluation period was unusually quiet. What limitation should be considered?","o":["The results may not reflect typical demand, so performance should be checked under representative conditions","The quiet period proves the change will work in all conditions","The evaluation period does not matter","The team should permanently stop collecting data"],"c":0},
+    {"q":"A manager asks for a recommendation when the evidence is incomplete. What is the most responsible approach?","o":["Present a single option as certain","Avoid giving any useful analysis","State what is known, identify uncertainties and assumptions, compare options, and explain what evidence could change the recommendation","Select the option that requires the least explanation"],"c":2},
+    {
+        "type": "section",
+        "title": "Topic 8: Customer Service and Workplace Courtesy",
+        "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Good customer service means listening, being respectful, and trying to help."]
+    },
+    {"q":"A supplier offers an expensive personal benefit while your team is evaluating bids. What should you do?","o":["Accept it if the supplier has competitive pricing","Decline or disclose it according to policy and seek guidance about the potential conflict","Accept it after the bidding process ends","Ask the supplier to keep the offer confidential"],"c":1},
+    {"q":"You find that a colleague has altered a record to make a service target appear met. What is the appropriate professional response?","o":["Change the record again so the numbers balance","Confront the colleague publicly before preserving facts","Ignore it because the report has already been submitted","Preserve relevant information and report the suspected manipulation through the designated channel"],"c":3},
+    {"q":"A service standard is applied inconsistently to customers in similar circumstances. What should the organization do?","o":["Review the cases against the standard, clarify interpretation, and correct inconsistent practice","Allow each employee to decide what is fair","Keep the variation if it reduces workload","Stop documenting exceptions"],"c":0},
+    {"q":"A performance incentive rewards the number of cases closed, and employees begin closing unresolved cases. What is the best corrective measure?","o":["Increase the closure target","Stop measuring performance altogether","Redesign the measure to include resolution quality and monitor unintended effects","Ask employees to be more careful without changing the system"],"c":2},
+    {"q":"A colleague asks you to disclose internal information to help a friend gain an advantage. What should guide your response?","o":["Share only a small amount of information","Protect the information and follow the organization's confidentiality and conflict-of-interest requirements","Ask the friend to promise not to share it","Provide the information outside working hours"],"c":1},
+    {"q":"A client asks you to make an exception that is permitted only with documented approval. What should you do?","o":["Make the exception first and document it only if questioned","Ask the client to approve the exception","Treat verbal pressure as sufficient approval","Follow the approval process and keep an accurate record of the decision"],"c":3},
+    {
+        "type": "section",
+        "title": "Topic 9: Workplace Safety and Professional Behavior",
+        "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Employees should follow safety rules, protect information, and behave professionally."]
+    },
+    {"q":"You suspect that an employee's account has been compromised. What should you do first within your role?","o":["Report it promptly through the approved security incident process and follow containment guidance","Use the account to investigate without authorization","Delete related records to protect the employee","Warn external contacts before notifying the security team"],"c":0},
+    {"q":"A contractor asks you to email a spreadsheet containing personal data to a private address so they can work remotely. What is the appropriate response?","o":["Send it if the contractor has worked with the company before","Remove the header and send the remaining data","Verify authorization and use only an approved, secure method consistent with data-handling policy","Ask the contractor to delete it after use, then send it"],"c":2},
+    {"q":"An emergency exit is partially blocked, but the area is not currently busy. What should you do?","o":["Leave it until the next scheduled inspection","Arrange for the obstruction to be removed promptly and report the hazard through the appropriate process","Place a note on the exit and continue working","Use the exit only if an emergency occurs"],"c":1},
+    {"q":"A required compliance check was skipped because the responsible employee was absent. What is the best response?","o":["Mark it complete to preserve the schedule","Assume the check is unnecessary when staffing is low","Wait for the next audit to identify it","Escalate the gap, arrange an authorized check, and address the coverage weakness to prevent recurrence"],"c":3},
+    {"q":"A coworker asks you to share your password because a system deadline is approaching. What should you do?","o":["Decline and use the approved access or delegation process","Share it verbally and change it afterward","Write it down for temporary use","Approve the login if the coworker is trusted"],"c":0},
+    {"q":"A near miss reveals that staff do not understand a revised safety procedure. What is the strongest follow-up?","o":["Send the procedure again and assume the issue is solved","Record the near miss but make no process changes","Provide targeted instruction, verify understanding in practice, and review whether the procedure or communication needs improvement","Wait for another incident before arranging training"],"c":2},
+    {
+        "type": "section",
+        "title": "Topic 10: Career Readiness and Workplace Skills",
+        "image": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=90",
+        "paragraphs": ["Career readiness includes knowing your skills, setting goals, and learning from feedback."]
+    },
+    {"q":"In a professional interview, you are asked to explain a decision that did not produce the intended result. Which answer best demonstrates accountability?","o":["Explain why other people were responsible","Describe the context, your decision and its evidence, the outcome, and the changes you made afterward","Avoid discussing the outcome and focus on your intentions","Claim the result was successful even though the target was missed"],"c":1},
+    {"q":"You are deciding whether to accept a role with a higher salary but limited development and unclear responsibilities. What should you do?","o":["Accept immediately because salary is the clearest measure","Reject it without asking questions","Choose based on what your friends would do","Clarify the role, evaluate total compensation and growth against your priorities, and compare the risks and benefits"],"c":3},
+    {"q":"Your development goal is to improve executive reporting. Which evidence best demonstrates progress?","o":["A portfolio of reports assessed against clear criteria, with feedback showing improvement over time","A list of webinars attended without application","A statement that you feel more confident","The number of emails sent to executives"],"c":0},
+    {"q":"You are applying for a role that requires experience you have only partly gained. How should you position yourself?","o":["Claim full experience to pass screening","Avoid mentioning relevant experience because it is incomplete","Accurately describe transferable experience, evidence of capability, and a practical plan to close the gap","Focus only on skills unrelated to the role"],"c":2},
+    {"q":"You receive repeated feedback that your updates lack decision-relevant information. What is the most effective improvement plan?","o":["Send longer updates without changing the structure","Use a standard format covering status, variance, impact, risks, decisions needed, and next steps, then request targeted feedback","Stop providing updates unless asked","Ask stakeholders to write the updates for you"],"c":1},
+    {"q":"You are assigned to lead a high-visibility project beyond your previous experience. Which approach best balances initiative and responsible leadership?","o":["Avoid raising concerns so the sponsor remains confident","Make every decision alone to demonstrate independence","Delegate all unfamiliar tasks and disengage","Confirm outcomes and authority, identify capability gaps, establish governance and checkpoints, and communicate risks early"],"c":3}
+];
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+
+/* Save this quiz result to the shared Section 5 grading record. */
+function saveEFW5QuizResult(quizNumber, studentId, studentName, rawScore, weightedScore) {
+    const storageKey = 'cpvc_english_for_the_workplace_sec5_quiz_scores';
+    const normalizedId = String(studentId || '').trim();
+    if (!normalizedId) return false;
+
+    let records = {};
+    try {
+        records = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+    } catch (error) {
+        records = {};
+    }
+
+    if (!records[normalizedId]) records[normalizedId] = {};
+    const key = 'quiz' + quizNumber;
+    const previous = records[normalizedId][key] || {};
+    records[normalizedId][key] = {
+        raw: Number(rawScore) || 0,
+        weighted: Number(Number(weightedScore).toFixed(2)),
+        maxRaw: 60,
+        maxWeighted: 2.5,
+        attempts: (Number(previous.attempts) || 0) + 1,
+        studentName: String(studentName || '').trim(),
+        submittedAt: new Date().toISOString()
+    };
+
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(records));
+        return true;
+    } catch (error) {
+        alert('Your quiz score could not be saved to the grading system. Please check browser storage settings.');
+        return false;
+    }
+}
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 2.5).toFixed(2);
+    return { raw, weighted };
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+
+    const studentId = document.getElementById("studentId").value.trim();
+    const studentName = document.getElementById("studentName").value.trim();
+    if (!studentId) {
+        alert("Please enter your Student ID before submitting the quiz so your score can be connected to the grading system.");
+        document.getElementById("studentId").focus();
+        return;
+    }
+
+    examSubmitted = true;
+    const { raw, weighted } = calculateScore();
+    saveEFW5QuizResult(4, studentId, studentName, raw, weighted);
+    
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">EXAM SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the examination.</p>
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            Weighted Score: <span style="color:var(--accent);">${weighted} / 2.5%</span>
+        </div>
+    `;
+    
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 3600;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>

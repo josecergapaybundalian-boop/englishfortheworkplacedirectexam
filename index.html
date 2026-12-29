@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for the Workplace (20000-1204) - Assessment Portal</title>
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(56, 189, 248, 0.3);
+  --quiz-color: #38bdf8;
+  --midterm-color: #f59e0b;
+  --final-color: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: rgba(9, 13, 22, 0.85);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+.header img {
+  height: 92px;
+  width: auto;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+  margin-bottom: 10px;
+}
+.header h1 {
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.header h2 {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.header h3 {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 92%;
+  max-width: 1180px;
+  margin: 32px auto 48px;
+}
+
+/* COURSE INFO BANNER */
+.course-banner {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+.info-item {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.info-label {
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* SECTION TITLES */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+.section-title h3 {
+  font-size: 19px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+.section-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--border-color);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* CARD GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.grid-exams {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* ASSESSMENT CARD */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px var(--accent-glow);
+  border-color: var(--accent);
+}
+.card.midterm {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+.card.midterm:hover {
+  border-color: var(--midterm-color);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(245, 158, 11, 0.3);
+}
+.card.final {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.card.final:hover {
+  border-color: var(--final-color);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(34, 197, 94, 0.3);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  width: fit-content;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+}
+.card.midterm .card-tag {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--midterm-color);
+}
+.card.final .card-tag {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--final-color);
+}
+
+.card h4 {
+  font-size: 18px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.65);
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-launch {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #090d16;
+  transition: all 0.2s ease;
+}
+.btn-launch:hover {
+  background: #7dd3fc;
+}
+.card.midterm .btn-launch {
+  background: var(--midterm-color);
+  color: #0f172a;
+}
+.card.midterm .btn-launch:hover {
+  background: #fbbf24;
+}
+.card.final .btn-launch {
+  background: var(--final-color);
+  color: #052e16;
+}
+.card.final .btn-launch:hover {
+  background: #4ade80;
+}
+
+/* FOOTER */
+footer {
+  background: rgba(9, 13, 22, 0.95);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 22px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+footer strong {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+  <h1>ENGLISH FOR THE WORKPLACE</h1>
+  <h2>Chumphon Vocational College — Assessment Portal</h2>
+  <h3>General Education Department · Course Code 20000-1204</h3>
+</header>
+
+<main class="container">
+
+  <!-- COURSE INFORMATION -->
+  <section class="course-banner">
+    <div class="info-item">
+      <span class="info-label">Course</span>
+      English for the Workplace (20000-1204)
+    </div>
+    <div class="info-item">
+      <span class="info-label">Group Code &amp; Section</span>
+      682191001–682191005 · Voc. 2/1–2/5 Digital Business (MEP)
+    </div>
+    <div class="info-item">
+      <span class="info-label">Schedule &amp; Room</span>
+      Monday to Friday (Room 1021)
+    </div>
+    <div class="info-item">
+      <span class="info-label">Instructor</span>
+      Mr. Jose Cer Gapay Bundalian
+    </div>
+  </section>
+
+  <!-- QUIZZES SECTION -->
+  <div class="section-title">
+    <h3>Level Quizzes (Topics 1–10)</h3>
+    <span class="section-badge">4 Quizzes · 2.5% Each</span>
+  </div>
+
+  <section class="grid">
+    <article class="card">
+      <div>
+        <span class="card-tag">Quiz 1 · Basic</span>
+        <h4>Basic Level Quiz</h4>
+        <p>Covers foundational workplace vocabulary, polite greetings, simple instructions, emails, teamwork, and safety.</p>
+        <div class="card-meta">
+          <span>60 Items · 60 Mins</span>
+          <strong>Weight: 2.5%</strong>
+        </div>
+      </div>
+      <a href="quiz-1.html" class="btn-launch">Open Basic Quiz</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="card-tag">Quiz 2 · Intermediate</span>
+        <h4>Intermediate Level Quiz</h4>
+        <p>Scenario-based questions on accountability, meeting etiquette, customer communication, and workplace problem solving.</p>
+        <div class="card-meta">
+          <span>60 Items · 60 Mins</span>
+          <strong>Weight: 2.5%</strong>
+        </div>
+      </div>
+      <a href="quiz-2.html" class="btn-launch">Open Intermediate Quiz</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="card-tag">Quiz 3 · Advanced</span>
+        <h4>Advanced Level Quiz</h4>
+        <p>Higher-level judgment on policy conflicts, cross-cultural communication, root-cause analysis, and career strategy.</p>
+        <div class="card-meta">
+          <span>60 Items · 60 Mins</span>
+          <strong>Weight: 2.5%</strong>
+        </div>
+      </div>
+      <a href="quiz-3.html" class="btn-launch">Open Advanced Quiz</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="card-tag">Quiz 4 · Professional</span>
+        <h4>Professional Level Quiz</h4>
+        <p>Executive-level workplace scenarios covering audits, KPI reporting, ethics, security incidents, and leadership.</p>
+        <div class="card-meta">
+          <span>60 Items · 60 Mins</span>
+          <strong>Weight: 2.5%</strong>
+        </div>
+      </div>
+      <a href="quiz-4.html" class="btn-launch">Open Professional Quiz</a>
+    </article>
+  </section>
+
+  <!-- MAJOR EXAMS SECTION -->
+  <div class="section-title">
+    <h3>Major Examinations</h3>
+    <span class="section-badge">Midterm &amp; Final · 20% Each</span>
+  </div>
+
+  <section class="grid grid-exams">
+    <article class="card midterm">
+      <div>
+        <span class="card-tag">Major Exam · Midterm</span>
+        <h4>Midterm Examination</h4>
+        <p>Comprehensive midterm assessment across all 10 workplace communication topics with roster ID verification and certificate printing.</p>
+        <div class="card-meta">
+          <span>60 Items · 60 Mins</span>
+          <strong>Weight: 20%</strong>
+        </div>
+      </div>
+      <a href="midterm.html" class="btn-launch">Open Midterm Exam</a>
+    </article>
+
+    <article class="card final">
+      <div>
+        <span class="card-tag">Major Exam · Final</span>
+        <h4>Final Examination</h4>
+        <p>Comprehensive final assessment evaluating professional communication, problem solving, ethics, and career readiness.</p>
+        <div class="card-meta">
+          <span>60 Items · 60 Mins</span>
+          <strong>Weight: 20%</strong>
+        </div>
+      </div>
+      <a href="final.html" class="btn-launch">Open Final Exam</a>
+    </article>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Education Department &mdash; All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
